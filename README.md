@@ -30,16 +30,16 @@ Founder and Principal Architect at **Haunted Labs**, an independent software lab
 * **Agentic AI Surface:** Native stdio **Model Context Protocol (MCP)** server providing `simulate_test_hands`, `explore_combo_tree`, `evaluate_handtrap_resilience`, and `score_ybn_state` to LLM agents.
 * **Deep Dive:** [Read the architectural blueprint](https://niloedson.github.io/projects/ygo-sim-core.html)
 
-### 3. [ygoprodeck-mcp](https://www.npmjs.com/package/ygoprodeck-mcp) &middot; `v2.0.0`
-* **What it is:** Hardened, air-gapped Model Context Protocol (MCP) server delivering zero-hallucination Problem-Solving Card Text (PSCT), 13,000+ card statistics, format banlists, and Genesys point valuations with sub-2ms local execution.
-* **Key Innovation:** Zero outbound HTTP requests at runtime via embedded SQLite WAL database; conditional ETag bulk sync; integrated FTS5 full-text search across all card texts. Decoupled from volatile tournament scraping for 99.99% uptime.
-* **Agentic AI Surface:** Published on npm (`npx -y ygoprodeck-mcp`), exposing 5 production tools (`search_cards`, `get_card_details`, `check_banlist`, `get_genesys_points`, `get_database_info`) to Cursor, Claude Code, and autonomous LLM agents.
+### 3. [ygoprodeck-mcp](https://www.npmjs.com/package/ygoprodeck-mcp) &middot; `v2.1.0`
+* **What it is:** Hardened, air-gapped Model Context Protocol (MCP) server delivering zero-hallucination Problem-Solving Card Text (PSCT), 14,700+ card statistics, 44,900+ official collection set printings &amp; rarities, format banlists, and Genesys point valuations with sub-2ms local execution.
+* **Key Innovation:** Zero outbound HTTP requests at runtime via embedded SQLite WAL database; conditional ETag bulk sync; integrated FTS5 full-text search; official card sets &amp; rarity collections tracking. Decoupled from volatile tournament scraping for 99.99% uptime.
+* **Agentic AI Surface:** Published on npm (`npx -y ygoprodeck-mcp`), exposing 6 production tools (`search_cards`, `get_card_details`, `get_card_printings`, `check_banlist`, `get_genesys_points`, `get_database_info`) to Cursor, Claude Code, and autonomous LLM agents.
 * **Deep Dive:** [Read the full documentation](https://niloedson.github.io/projects/ygoprodeck-mcp.html)
 
-### 4. [ygo-meta-mcp](https://www.npmjs.com/package/ygo-meta-mcp) &middot; `v1.1.1`
-* **What it is:** Multi-source competitive metagame intelligence and tournament discovery Model Context Protocol (MCP) server.
-* **Key Innovation:** Aggregates live top-cut tournament decks across YGOPRODeck, Yu-Gi-Oh! Meta, and Road of the King into an embedded SQLite WAL database. Computes sample-weighted Bayesian consensus tier rankings, empirical tech adoption (Main & Side), and immutable tournament decklists with sub-2ms local analytical execution.
-* **Agentic AI Surface:** Published on npm (`npx -y ygo-meta-mcp`), exposing 5 analytical tools (`get_meta_tier_list`, `list_tournaments`, `get_meta_decklists`, `get_tech_adoption_trends`, `evaluate_matchup_counters`) to Cursor, Claude Code, and autonomous LLM agents.
+### 4. [ygo-meta-mcp](https://www.npmjs.com/package/ygo-meta-mcp) &middot; `v1.2.0`
+* **What it is:** Multi-source competitive metagame intelligence and Premier Tournament Vault Model Context Protocol (MCP) server.
+* **Key Innovation:** Aggregates live top-cut tournament decks across YGOPRODeck, Yu-Gi-Oh! Meta, and Road of the King into an embedded SQLite WAL database. Features the Premier Tournament Vault (deterministic YCS and WCQ Regional tracking with player countries, market deck prices, automated `.ydk` file persistence, and relational card adoption analytics) alongside sample-weighted Bayesian consensus tier rankings.
+* **Agentic AI Surface:** Published on npm (`npx -y ygo-meta-mcp`), exposing 8 analytical tools (`get_meta_tier_list`, `list_tournaments`, `get_premier_event_top_cut`, `query_top_cut_card_adoption`, `get_tournament_deck_ydk`, `get_meta_decklists`, `get_tech_adoption_trends`, `evaluate_matchup_counters`) to Cursor, Claude Code, and autonomous LLM agents.
 * **Deep Dive:** [Read the full documentation](https://niloedson.github.io/projects/ygo-meta-mcp.html)
 
 ---
