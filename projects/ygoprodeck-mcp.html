@@ -37,10 +37,10 @@
 
     <!-- Project Hero -->
     <header class="project-hero">
-      <div class="project-hero-badge">Haunted Labs Ground Truth &middot; npm: ygoprodeck-mcp v2.0.0</div>
+      <div class="project-hero-badge">Haunted Labs Ground Truth &middot; npm: ygoprodeck-mcp v2.1.0</div>
       <h1 class="project-hero-title">ygoprodeck-mcp</h1>
       <p class="project-hero-lead">
-        Hardened, local-first <strong>Model Context Protocol (MCP)</strong> server delivering zero-hallucination Problem-Solving Card Text (PSCT), 13,000+ card statistics, format banlists, and Genesys point valuations with sub-millisecond local execution.
+        Hardened, local-first <strong>Model Context Protocol (MCP)</strong> server delivering zero-hallucination Problem-Solving Card Text (PSCT), 14,700+ card statistics, 44,900+ official collection set printings &amp; rarities, format banlists, and Genesys point valuations with sub-millisecond local execution.
       </p>
 
       <div class="project-hero-actions">
@@ -110,7 +110,7 @@
 
         <h2>Model Context Protocol (MCP) Tool Contract</h2>
         <p>
-          When launched via stdio, <code>ygoprodeck-mcp</code> exposes 5 production tools and 2 resources directly to agent environments:
+          When launched via stdio, <code>ygoprodeck-mcp</code> exposes 6 production tools and 2 resources directly to agent environments:
         </p>
 
         <div class="code-block">
@@ -124,19 +124,23 @@
    Outputs: Token-compact summary array with card passcodes, stats, and text snippets
 
 2. get_card_details
-   Inputs: name_or_id (exact name or 8-digit passcode)
-   Outputs: Verbatim PSCT text, full stats, banlist statuses across all formats, and Genesys points
+   Inputs: name_or_id (exact name or 8-digit passcode), include_sets (boolean, default: true)
+   Outputs: Verbatim PSCT text, full stats, banlist statuses across all formats, Genesys points, and official set printings/rarities
 
-3. check_banlist
+3. get_card_printings
+   Inputs: name_or_id, set_code, set_name, rarity, limit (default: 50)
+   Outputs: Official set releases, collection codes (e.g. RA01, MACR), rarities (e.g. QCScR), and market prices
+
+4. check_banlist
    Inputs: format ("tcg", "ocg", "masterduel", "edison", "goat", "genesys"), cards: string[]
    Outputs: Batch legality status: Forbidden, Limited, Semi-Limited, or Unlimited
 
-4. get_genesys_points
+5. get_genesys_points
    Inputs: cards: string[]
    Outputs: 100-point budget verification, total points spent, and mechanical legality flags
 
-5. get_database_info
-   Outputs: Total indexed cards, sync timestamp, and database file path</code></pre>
+6. get_database_info
+   Outputs: Total indexed cards (14,788), total printings (44,992), sync timestamp, and database file path</code></pre>
           </div>
         </div>
 
@@ -190,7 +194,7 @@
                 <th>Metric / Feature</th>
                 <th>Standard Web Scraping</th>
                 <th>Raw Public REST API</th>
-                <th>ygoprodeck-mcp (v2.0.0)</th>
+                <th>ygoprodeck-mcp (v2.1.0)</th>
               </tr>
             </thead>
             <tbody>
@@ -222,7 +226,7 @@
                 <td><strong>Package Distribution Size</strong></td>
                 <td>N/A (Multi-MB repo)</td>
                 <td>N/A (HTTP client)</td>
-                <td><strong>14.0 kB (npm tarball)</strong></td>
+                <td><strong>15.8 kB (npm tarball)</strong></td>
               </tr>
             </tbody>
           </table>
@@ -245,7 +249,7 @@
             </li>
             <li class="sidebar-info-item">
               <span class="sidebar-info-label">Version</span>
-              <span class="sidebar-info-val" style="color: var(--accent-cyan);">2.0.0 (npm)</span>
+              <span class="sidebar-info-val" style="color: var(--accent-cyan);">2.1.0 (npm)</span>
             </li>
             <li class="sidebar-info-item">
               <span class="sidebar-info-label">Runtime</span>
