@@ -18,10 +18,10 @@ Founder and Principal Architect at **Haunted Labs**, an independent software lab
 
 **Haunted Labs** is an independent engineering laboratory focused on formal language design, deterministic combinatorial simulation, and agentic AI tooling.
 
-### 1. [YGN Standard (Yu-Gi-Oh! Game Notation)](https://github.com/niloedson/ygn-standard) &middot; `RFC 0001`
-* **What it is:** The open, human-readable, deterministic algebraic standard for competitive match logs, game state snapshots (YBN), and AI arbitration—modeled after **Chess PGN and FEN**.
-* **Key Innovation:** Replaces 25 years of bloated browser DOM clickstreams (91% UI noise) with compact algebraic syntax and `#1..#40` alias registries, delivering an **88% to 94% compression ratio**.
-* **Tooling:** Reference TypeScript parser (npm), Python bindings, and Lua emitter for game engines.
+### 1. [YGN Standard (Yu-Gi-Oh! Game Notation)](https://github.com/niloedson/ygn-standard) &middot; `RFC 0001 & RFC 0002` &middot; `v1.2.0`
+* **What it is:** The open, human-readable, deterministic algebraic standard for competitive match logs, solo combo blocks, game state snapshots (YBN), and AI arbitration—modeled after **Chess PGN and FEN**.
+* **Key Innovation:** Replaces 25 years of bloated browser DOM clickstreams (91% UI noise) with compact algebraic syntax, `#1..#40` alias registries (88%–94% compression), and RFC 0002's Universal Zero-Delimiter LIFO Stack Protocol with verbatim card names for solo combo lines.
+* **Tooling:** Reference TypeScript parser (npm), Python bindings, Lua emitter for game engines, and 1-click Dueling Book browser extension.
 * **Deep Dive:** [Read the full specification](https://niloedson.github.io/projects/ygn-standard.html)
 
 ### 2. [ygo-sim-core](https://github.com/niloedson/ygo-sim-core) &middot; `SPEC-SIM-2026-001`
