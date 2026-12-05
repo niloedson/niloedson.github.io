@@ -38,10 +38,10 @@
 
     <!-- Project Hero -->
     <header class="project-hero">
-      <div class="project-hero-badge">Haunted Labs Competitive Intelligence &middot; npm: ygo-meta-mcp v1.1.1</div>
+      <div class="project-hero-badge">Haunted Labs Competitive Intelligence &middot; npm: ygo-meta-mcp v1.2.0</div>
       <h1 class="project-hero-title">ygo-meta-mcp</h1>
       <p class="project-hero-lead">
-        Multi-source competitive metagame intelligence and tournament discovery <strong>Model Context Protocol (MCP)</strong> server. Aggregates live top-cut tournament decks across YGOPRODeck, Yu-Gi-Oh! Meta, and Road of the King, computing sample-weighted Bayesian consensus tier rankings, empirical tech adoption (Main & Side), and immutable tournament decklists with sub-2ms local execution.
+        Multi-source competitive metagame intelligence and <strong>Premier Tournament Vault</strong> Model Context Protocol (MCP) server. Aggregates live top-cut tournament decks across YGOPRODeck, Yu-Gi-Oh! Meta, and Road of the King, computing sample-weighted Bayesian consensus tier rankings, empirical tech adoption (Main &amp; Side), deterministic YCS/WCQ Regional top cuts with player countries &amp; deck prices, automated <code>.ydk</code> file generation, and relational card adoption analytics with sub-2ms local execution.
       </p>
 
       <div class="project-hero-actions">
@@ -133,9 +133,14 @@ Tier Thresholds:
           Parses weekly OCG metagame reports from premier Asian circuits via deterministic semantic regex, extracting raw deck counts directly from editorial tournament breakdown tables.
         </p>
 
+        <h3>4. The Premier Tournament Vault (Deterministic YCS &amp; WCQ Regionals)</h3>
+        <p>
+          Exclusively isolates official premier circuits (<strong>YCS</strong> and <strong>WCQ Regionals</strong>) ordered chronologically. Automatically extracts Top 32 / Top 8 cuts, duelist names, participant countries, archetype compositions, and TCGPlayer market deck prices. Ingests full card breakdowns into a relational <code>deck_cards</code> table and persists official <code>.ydk</code> simulator files directly to disk.
+        </p>
+
         <h2>Model Context Protocol (MCP) Tool Contract</h2>
         <p>
-          When booted via stdio, <code>ygo-meta-mcp</code> exports 5 production analytical tools and 1 resource template:
+          When booted via stdio, <code>ygo-meta-mcp</code> exports 8 production analytical tools and 1 resource template:
         </p>
 
         <div class="code-block">
@@ -149,18 +154,30 @@ Tier Thresholds:
    Outputs: Normalized tier rankings, deck counts, and sample-weighted Bayesian consensus power scores
 
 2. list_tournaments
-   Inputs: format, since_date, source, limit
-   Outputs: Concluded Premier, Regional, and CS events with dates, player counts, and winners
+   Inputs: format, since_date, event_type ("all", "YCS", "WCQ Regional"), country, source, limit
+   Outputs: Concluded premier and regional events with dates, player counts, locations, and winners
 
-3. get_meta_decklists
-   Inputs: tournament_id, archetype, placement, limit
-   Outputs: Top-cut tournament deck profiles with player names, placements, and valid .ydk simulator strings
+3. get_premier_event_top_cut
+   Inputs: event_id (e.g. 'ygopd-5401' or '5401')
+   Outputs: Complete top-cut bracket (Top 8, 16, or 32) with placements, player names, countries, archetypes, deck prices, and .ydk links
 
-4. get_tech_adoption_trends
-   Inputs: archetype, format, timeframe, min_adoption, limit
+4. query_top_cut_card_adoption
+   Inputs: card_name, section ("main", "side", "extra", "all"), event_type, since_date, limit
+   Outputs: Exact card adoption percentages, copy counts, and archetype distributions across tournament top cuts
+
+5. get_tournament_deck_ydk
+   Inputs: deck_id
+   Outputs: Raw official .ydk simulator file payload and metadata for any top-cut deck
+
+6. get_meta_decklists
+   Inputs: tournament_id, archetype, format, limit
+   Outputs: Top-cut tournament deck profiles with player names, countries, placements, prices, and .ydk strings
+
+7. get_tech_adoption_trends
+   Inputs: format, archetype, section ("main", "side", "extra", "all"), source, limit
    Outputs: Empirical Main, Side, and Extra Deck tech card frequencies and average copy counts
 
-5. evaluate_matchup_counters
+8. evaluate_matchup_counters
    Inputs: target_archetype, format, limit
    Outputs: Opponent deck choke point diagnosis and statistically proven Side Deck counter cards</code></pre>
           </div>
@@ -243,7 +260,7 @@ Tier Thresholds:
                 <th>Metric / Feature</th>
                 <th>Live Web Scraper</th>
                 <th>Single-Source API</th>
-                <th>ygo-meta-mcp (v1.0.0)</th>
+                <th>ygo-meta-mcp (v1.2.0)</th>
               </tr>
             </thead>
             <tbody>
@@ -252,6 +269,12 @@ Tier Thresholds:
                 <td>Single website only</td>
                 <td>Single vendor only</td>
                 <td><strong>Multi-Source (YGOPD + YGM + RotK)</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Premier Tournament Vault</strong></td>
+                <td>No</td>
+                <td>Unfiltered list</td>
+                <td><strong>Deterministic YCS &amp; WCQ Regionals (.ydk)</strong></td>
               </tr>
               <tr>
                 <td><strong>Sample Weighting</strong></td>
@@ -272,16 +295,16 @@ Tier Thresholds:
                 <td><strong>0 requests (Air-Gapped)</strong></td>
               </tr>
               <tr>
-                <td><strong>Cloud Pre-Sync</strong></td>
+                <td><strong>Cloud Pre-Sync &amp; Startup Auto-Check</strong></td>
                 <td>No</td>
                 <td>No</td>
-                <td><strong>Bi-weekly GitHub Actions Cron</strong></td>
+                <td><strong>Daily Automated Synchronization</strong></td>
               </tr>
               <tr>
                 <td><strong>Package Size</strong></td>
                 <td>N/A</td>
                 <td>N/A</td>
-                <td><strong>19.9 kB (npm tarball)</strong></td>
+                <td><strong>28.1 kB (npm tarball)</strong></td>
               </tr>
             </tbody>
           </table>
@@ -304,7 +327,7 @@ Tier Thresholds:
             </li>
             <li class="sidebar-info-item">
               <span class="sidebar-info-label">Version</span>
-              <span class="sidebar-info-val" style="color: var(--accent-cyan);">1.1.1 (npm)</span>
+              <span class="sidebar-info-val" style="color: var(--accent-cyan);">1.2.0 (npm)</span>
             </li>
             <li class="sidebar-info-item">
               <span class="sidebar-info-label">Runtime</span>
